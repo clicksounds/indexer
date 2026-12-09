@@ -194,9 +194,7 @@ try:
     if packjson and modid:
         msg = ""
         development = ""
-        packgenStatus = ""
-        packconStatus = ""
-        packmakStatus = ""
+        generator = ""
 
         if (MaxFileCountClicks > 0):
             msg = f"There are {MaxFileCountClicks} clicks"
@@ -217,22 +215,17 @@ try:
         if development == "by ":
             development = "by unknown"
 
-        if packjson.get("packgen", False):
-            packgenStatus = "Packgen was used. "
-        else:
-            packgenStatus = "Packgen was not used. "
-
-        if packjson.get("packcon", False):
-            packconStatus = "Packcon was used to convert this pack from ZCB format to CS format. "
-
-        if packjson.get("packmak", False):
-            packmakStatus = "Packmak by Zeo was used to create this pack. "
+        # fuck my chud life
+        OLD_GENERATOR_KEYS = (("packgen", "Packgen"), ("packcon", "Packcon"), ("packmak", "Packmak by Zeo"))
+        generator = packjson.get("generator", "")
+        if not generator:
+            generator = next((name for key, name in OLD_GENERATOR_KEYS if packjson.get(key)), "An unknown generator")
 
         packType = f'Pack type is {packjson.get("type", "Unknown").capitalize()}.'
 
         if (msg != ""):
             packDesc = f'\nPack description: {packjson["description"]}' if "description" in packjson else ""
-            print(f'{packjson["name"]} ({modid}) {development} is waiting for an index moderator to accept the submission.\n{msg}. {packgenStatus}{packconStatus}{packmakStatus}{packType}{packDesc}\n\nIf you did not submit this click pack and you think it is good, reply \'vouch\' to boost it.')
+            print(f'{packjson["name"]} ({modid}) {development} is waiting for an index moderator to accept the submission.\n{msg}. {generator} was used to create this pack. {packType}{packDesc}\n\nIf you did not submit this click pack and you think it is good, reply \'vouch\' to boost it.')
         else:
             print(f'{packjson["name"]} ({modid}) {development} doesn\'t seem to have any click files?')
 finally:
