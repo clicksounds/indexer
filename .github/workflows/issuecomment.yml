@@ -30,7 +30,7 @@ jobs:
       with:
         repository: clicksounds/clicks
         path: clicks
-        token: ${{ secrets.COOP_BOT_PUSH_BIN_TOKEN }}
+        token: ${{ secrets.INDEX_BOT_TOKEN }}
 
     - name: Checkout Mod Source
       uses: actions/checkout@v4
@@ -134,8 +134,8 @@ jobs:
         git config --global user.email "${{ github.event.issue.user.email }}" || echo "user doesn't have an email"
         git add -A
         git commit -m "New click - ${{ steps.add_entry.outputs.mod_id }}" -m "Accepted by: $COMMENT_AUTHOR"
-        git config --global user.email "${{ secrets.COOP_BOT_EMAIL }}"
-          git remote set-url origin "https://coopeeobot:${{ secrets.COOP_BOT_PUSH_BIN_TOKEN }}@github.com/clicksounds/clicks.git"
+        git config --global user.email "${{ secrets.INDEX_BOT_EMAIL }}"
+          git remote set-url origin "https://ClickSoundsIndexBot:${{ secrets.INDEX_BOT_TOKEN }}@github.com/clicksounds/clicks.git"
         git push -u origin main
     
     - name: Close Issue
